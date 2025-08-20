@@ -1,0 +1,83 @@
+# Focus Net Configuration
+# Edit this file to customize your site lists and settings
+
+[sites]
+# Social media sites that can be distracting
+social = [
+    "facebook.com",
+    "twitter.com",
+    "instagram.com",
+    "tiktok.com",
+    "youtube.com",
+    "reddit.com",
+    "linkedin.com",
+    "pinterest.com",
+    "snapchat.com",
+    "discord.com"
+]
+
+# News and information sites
+news = [
+    "news.ycombinator.com",
+    "techcrunch.com",
+    "theverge.com",
+    "arstechnica.com",
+    "wired.com",
+    "cnn.com",
+    "bbc.com",
+    "reuters.com",
+    "nypost.com",
+    "nytimes.com",
+    "washingtonpost.com"
+]
+
+# Gaming and entertainment sites
+gaming = [
+    "steam.com",
+    "epicgames.com",
+    "roblox.com",
+    "minecraft.net",
+    "twitch.tv",
+    "netflix.com",
+    "hulu.com",
+    "disneyplus.com",
+    "amazon.com/Prime-Video"
+]
+
+# Shopping sites that can be time-consuming
+shopping = [
+    "amazon.com",
+    "ebay.com",
+    "etsy.com",
+    "aliexpress.com",
+    "walmart.com",
+    "target.com"
+]
+
+# Productivity tools (block during deep work)
+productivity = [
+    "slack.com",
+    "teams.microsoft.com",
+    "zoom.us",
+    "meet.google.com",
+    "trello.com",
+    "asana.com"
+]
+
+[wildcards]
+# Enable automatic subdomain expansion
+enabled = true
+
+# Common subdomains to automatically block
+common_subdomains = [
+    "www",
+    "m",
+    "mobile",
+    "app",
+    "api",
+    "cdn",
+    "static",
+    "img",
+    "images",
+    "media"
+]
