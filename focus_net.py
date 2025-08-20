@@ -276,10 +276,42 @@ def unblock_and_stop_timer():
     current_timer = None
 
 
-@click.group()
-def cli():
+@click.group(invoke_without_command=True)
+@click.pass_context
+def cli(ctx):
     """Focus Net - Block distracting websites to stay focused."""
-    pass
+    if ctx.invoked_subcommand is None:
+        # No subcommand provided, toggle block/unblock for all sites
+        toggle_all_sites()
+
+
+def toggle_all_sites():
+    """Toggle between blocking and unblocking all sites."""
+    hosts_manager = HostsFileManager()
+    dns_manager = DNSCacheManager()
+    
+    if hosts_manager.is_blocked():
+        # Currently blocked, so unblock
+        hosts_manager.unblock_sites()
+        dns_manager.flush_dns_cache()
+        click.echo("🔓 Unblocked all sites")
+    else:
+        # Currently unblocked, so block all sites
+        config_manager = ConfigManager()
+        config_data = config_manager.load_config()
+        
+        # Get all sites from the 'all' category
+        if 'all' in config_data.get('sites', {}):
+            domains_to_block = config_data['sites']['all']
+            # Expand wildcards
+            domains_to_block = config_manager.expand_wildcards(domains_to_block, config_data)
+            
+            hosts_manager.block_sites(domains_to_block)
+            dns_manager.flush_dns_cache()
+            click.echo(f"🔒 Blocked all {len(domains_to_block)} sites")
+        else:
+            click.echo("❌ No 'all' category found in configuration")
+            sys.exit(1)
 
 
 @cli.command()

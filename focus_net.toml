@@ -54,14 +54,48 @@ shopping = [
     "target.com"
 ]
 
-# Productivity tools (block during deep work)
-productivity = [
-    "slack.com",
-    "teams.microsoft.com",
-    "zoom.us",
-    "meet.google.com",
-    "trello.com",
-    "asana.com"
+# Block ALL categories at once (combines all above lists)
+all = [
+    # Social media
+    "facebook.com",
+    "twitter.com",
+    "instagram.com",
+    "tiktok.com",
+    "youtube.com",
+    "reddit.com",
+    "linkedin.com",
+    "pinterest.com",
+    "snapchat.com",
+    "discord.com",
+    # News
+    "news.ycombinator.com",
+    "techcrunch.com",
+    "theverge.com",
+    "arstechnica.com",
+    "wired.com",
+    "cnn.com",
+    "bbc.com",
+    "reuters.com",
+    "nypost.com",
+    "nytimes.com",
+    "washingtonpost.com",
+    # Gaming
+    "steam.com",
+    "epicgames.com",
+    "roblox.com",
+    "minecraft.net",
+    "twitch.tv",
+    "netflix.com",
+    "hulu.com",
+    "disneyplus.com",
+    "amazon.com/Prime-Video",
+    # Shopping
+    "amazon.com",
+    "ebay.com",
+    "etsy.com",
+    "aliexpress.com",
+    "walmart.com",
+    "target.com"
 ]
 
 [wildcards]
