@@ -1,4 +1,4 @@
-# Focus Net System Tray Icon
+# Focus Net System Tray Icon - Simple Version
 # Run this script to get a system tray icon for quick access
 
 Add-Type -AssemblyName System.Windows.Forms
@@ -14,15 +14,16 @@ $trayIcon.Visible = $true
 function Get-FocusNetStatus {
     $status = python focus_net.py status 2>&1
     if ($status -like "*blocked*") {
-        return "🔒 BLOCKED"
+        return "[BLOCKED]"
     } else {
-        return "🔓 UNBLOCKED"
+        return "[UNBLOCKED]"
     }
 }
 
 # Function to toggle blocking
-function Toggle-FocusNet {
-    python focus_net.py
+function Switch-FocusNet {
+    # Run Python with admin privileges
+    Start-Process python -ArgumentList "focus_net.py" -Wait -Verb RunAs
     Update-Status
 }
 
@@ -44,7 +45,7 @@ $contextMenu = New-Object System.Windows.Forms.ContextMenuStrip
 # Toggle menu item
 $toggleItem = New-Object System.Windows.Forms.ToolStripMenuItem
 $toggleItem.Text = "Toggle Block/Unblock"
-$toggleItem.Add_Click({ Toggle-FocusNet })
+$toggleItem.Add_Click({ Switch-FocusNet })
 $contextMenu.Items.Add($toggleItem)
 
 # Separator
@@ -83,14 +84,10 @@ $contextMenu.Items.Add($exitItem)
 $trayIcon.ContextMenuStrip = $contextMenu
 
 # Add double-click event to toggle
-$trayIcon.Add_DoubleClick({ Toggle-FocusNet })
+$trayIcon.Add_DoubleClick({ Switch-FocusNet })
 
 # Initial status update
 Update-Status
 
-# Show startup message
-$status = Get-FocusNetStatus
-[System.Windows.Forms.MessageBox]::Show("Focus Net is now running in the system tray!`n`nCurrent Status: $status`n`nDouble-click the tray icon to toggle blocking.`nRight-click for more options.", "Focus Net Started")
-
-# Keep the script running
+# Keep the script running (no startup message)
 [System.Windows.Forms.Application]::Run()

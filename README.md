@@ -2,6 +2,47 @@
 
 A command-line tool for blocking/unblocking websites by editing the hosts file. Perfect for staying focused during work sessions or study time.
 
+## 🗂️ Project Structure
+
+```
+focus-net/
+├── src/                    # Source code
+│   ├── core/              # Core functionality
+│   │   ├── focus_net.py   # Main application
+│   │   ├── dns_proxy.py   # DNS proxy functionality
+│   │   └── test_focus_net.py
+│   ├── servers/           # Blocking servers
+│   │   ├── blocked_site_server.py
+│   │   ├── blocked_site_server_https.py
+│   │   └── check_server_port.py
+│   ├── gui/               # GUI components
+│   │   └── focus_net_gui.bat
+│   └── tray/              # System tray functionality
+│       ├── focus_net_tray.ps1
+│       ├── focus_net_tray_simple.ps1
+│       └── focus_net_tray_debug.ps1
+├── scripts/               # Automation scripts
+│   ├── windows/           # Windows-specific scripts
+│   │   ├── *.vbs         # VBS launchers
+│   │   └── start_focus_net_tray_admin.ps1
+│   └── testing/          # Testing scripts
+│       └── test_*.ps1
+├── config/               # Configuration files
+│   ├── focus_net.toml    # Main configuration
+│   └── blocked_server_port.txt
+├── docs/                 # Documentation
+│   ├── README.md
+│   ├── WINDOWS_SETUP.md
+│   ├── examples.md
+│   └── SOLUTIONS_COMPARISON.md
+├── browser_extension/    # Browser extension (if any)
+├── focus_net.py         # Main entry point
+├── requirements.txt     # Python dependencies
+├── setup.py            # Installation script
+├── install.bat         # Windows installer
+└── install.sh          # Linux/macOS installer
+```
+
 ## Features
 
 - ✅ **Idempotent hosts file editing** - Uses clearly marked BEGIN/END sections
@@ -26,7 +67,7 @@ A command-line tool for blocking/unblocking websites by editing the hosts file. 
 ## Quick Start
 
 ### First Run
-On first run, Focus Net will create a default configuration file (`focus_net.toml`) with predefined site lists.
+On first run, Focus Net will create a default configuration file (`config/focus_net.toml`) with predefined site lists.
 
 ### Basic Usage
 
@@ -63,7 +104,7 @@ python focus_net.py block [OPTIONS]
 - `--list, -l TEXT` - Block sites from a predefined list
 - `--sites, -s TEXT` - Block specific sites (can be used multiple times)
 - `--duration, -d INTEGER` - Block for specified minutes
-- `--config, -c TEXT` - Use custom configuration file (default: focus_net.toml)
+- `--config, -c TEXT` - Use custom configuration file (default: config/focus_net.toml)
 
 **Examples:**
 ```bash
@@ -105,9 +146,40 @@ Open the configuration file in your default editor:
 python focus_net.py edit
 ```
 
+## Advanced Usage
+
+### System Tray (Windows)
+For persistent blocking with system tray access:
+
+```bash
+# Run the tray version
+scripts/windows/start_focus_net_tray.vbs
+
+# Or use PowerShell directly
+powershell.exe -ExecutionPolicy Bypass -File src/tray/focus_net_tray.ps1
+```
+
+### GUI Version (Windows)
+For a graphical interface:
+
+```bash
+src/gui/focus_net_gui.bat
+```
+
+### Testing
+Run tests to verify functionality:
+
+```bash
+# Test blocking functionality
+scripts/testing/test_blocking.ps1
+
+# Test simple blocking
+scripts/testing/test_blocking_simple.ps1
+```
+
 ## Configuration
 
-The configuration file (`focus_net.toml`) allows you to organize sites into lists and configure wildcard expansion:
+The configuration file (`config/focus_net.toml`) allows you to organize sites into lists and configure wildcard expansion:
 
 ```toml
 [sites]

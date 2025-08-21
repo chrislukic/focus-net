@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "Focus Net Helper",
+  "version": "1.0",
+  "description": "Helps Focus Net show friendly blocking messages",
+  "permissions": [
+    "webRequest",
+    "webRequestBlocking",
+    "storage",
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_start"
+    }
+  ],
+  "icons": {
+    "48": "icon48.png",
+    "128": "icon128.png"
+  }
+}
