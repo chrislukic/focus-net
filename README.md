@@ -51,6 +51,9 @@ focus-net/
 - ✅ **TOML configuration** - Organize sites into lists with optional wildcard expansion
 - ✅ **Permission detection** - Helpful hints when admin privileges are needed
 - ✅ **Safe operation** - Won't trample other custom hosts entries
+- ✅ **System tray integration** - Easy access and status monitoring
+- ✅ **Auto-startup support** - Launch automatically on Windows boot
+- ✅ **Multiple blocking solutions** - HTTP server, HTTPS server, browser extension, DNS proxy
 
 ## Installation
 
@@ -68,6 +71,26 @@ focus-net/
 
 ### First Run
 On first run, Focus Net will create a default configuration file (`config/focus_net.toml`) with predefined site lists.
+
+### System Tray Setup (Recommended)
+For the best experience, set up the system tray for easy access:
+
+1. **Install to startup** (optional):
+   ```bash
+   # Double-click this file:
+   scripts/windows/install_startup.vbs
+   ```
+
+2. **Launch system tray**:
+   ```bash
+   # Double-click this file:
+   scripts/windows/start_focus_net_tray.vbs
+   ```
+
+3. **Use the tray icon** to:
+   - Check blocking status
+   - Toggle blocking on/off
+   - Access quick commands
 
 ### Basic Usage
 
@@ -159,6 +182,31 @@ scripts/windows/start_focus_net_tray.vbs
 powershell.exe -ExecutionPolicy Bypass -File src/tray/focus_net_tray.ps1
 ```
 
+#### Auto-Start on Windows Boot
+To automatically start Focus Net system tray when Windows boots:
+
+**Install to startup:**
+```bash
+# Double-click this file or run from command line:
+scripts/windows/install_startup.vbs
+```
+
+**Remove from startup:**
+```bash
+# Double-click this file or run from command line:
+scripts/windows/remove_startup.vbs
+```
+
+**Manual startup management:**
+1. Press `Win + R`, type `shell:startup`, press Enter
+2. Add/remove shortcuts as needed
+3. The startup shortcut points to: `scripts/windows/start_focus_net_tray.vbs`
+
+**Alternative startup methods:**
+- **Task Scheduler**: Create a task to run `scripts/windows/start_focus_net_tray.vbs` at logon
+- **Registry**: Add to `HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Run`
+- **Group Policy**: Configure for enterprise environments
+
 ### GUI Version (Windows)
 For a graphical interface:
 
@@ -239,6 +287,38 @@ When enabled, Focus Net automatically expands domains with common subdomains. Fo
 
 3. **Timed Sessions**: Uses background threads to automatically unblock sites after the specified duration.
 
+4. **Friendly Blocking Messages**: When sites are blocked, users see a custom "Site Blocked" page instead of browser errors.
+
+## Blocking Solutions
+
+Focus Net provides multiple approaches to handle different scenarios:
+
+### 1. HTTP Server (Default)
+- **Port**: 8081 (configurable)
+- **Pros**: Simple, works with most sites
+- **Cons**: HTTPS sites show browser warnings
+- **Best for**: General use, HTTP sites
+
+### 2. HTTPS Server
+- **Port**: 8443 (configurable)
+- **Pros**: Handles HTTPS sites with friendly messages
+- **Cons**: Requires accepting self-signed certificate once per browser
+- **Best for**: HTTPS-heavy blocking
+
+### 3. Browser Extension
+- **Location**: `browser_extension/`
+- **Pros**: No SSL issues, works with all sites
+- **Cons**: Requires manual browser installation
+- **Best for**: Advanced users who want full control
+
+### 4. DNS Proxy
+- **Location**: `src/core/dns_proxy.py`
+- **Pros**: Most comprehensive blocking
+- **Cons**: Requires admin privileges, more complex setup
+- **Best for**: Enterprise environments
+
+See `docs/SOLUTIONS_COMPARISON.md` for detailed comparison.
+
 ## Platform Support
 
 ### Windows
@@ -263,11 +343,28 @@ If you get permission errors, run with administrator privileges:
 
 **Windows:**
 - Right-click Command Prompt/PowerShell → "Run as administrator"
+- For system tray: Use `scripts/windows/start_focus_net_tray_admin.ps1` for elevated privileges
 
 **macOS/Linux:**
 ```bash
 sudo python focus_net.py block --list social --duration 25
 ```
+
+### System Tray Issues
+**Tray icon not appearing:**
+1. Check if PowerShell execution policy allows scripts: `Get-ExecutionPolicy`
+2. If restricted, run: `Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser`
+3. Try running the debug version: `scripts/windows/start_focus_net_tray_debug.vbs`
+
+**Tray icon disappears:**
+1. Check Windows event logs for PowerShell errors
+2. Ensure Python is in PATH: `python --version`
+3. Verify all dependencies are installed: `pip install -r requirements.txt`
+
+**Startup not working:**
+1. Check if shortcut exists in startup folder: `shell:startup`
+2. Verify the VBS script path is correct
+3. Try running the installer again: `scripts/windows/install_startup.vbs`
 
 ### Sites Still Accessible
 1. Check if DNS cache was flushed: `python focus_net.py status`
